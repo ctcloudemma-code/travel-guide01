@@ -1,7 +1,7 @@
 {
-  "name": "臺中旅遊",
-  "short_name": "臺中旅遊",
-  "description": "臺中兩天一夜慢遊行程與出發前行李清單",
+  "name": "台東旅遊",
+  "short_name": "台東旅遊",
+  "description": "台東兩天一夜慢遊行程與出發前行李清單",
   "lang": "zh-Hant",
   "start_url": "./index.html",
   "scope": "./",

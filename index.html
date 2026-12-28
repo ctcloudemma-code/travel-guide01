@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e8">
+  <title>臺中兩天一夜｜慢遊小旅行</title>
+  <style>
+    :root {
+      --ink: #24342d;
+      --muted: #68766e;
+      --paper: #f5f1e8;
+      --card: #fffdf8;
+      --green: #315d4b;
+      --green-light: #e4eee5;
+      --orange: #c96e48;
+      --line: #e7e0d4;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; font-size: 17px; line-height: 1.7; }
+    a { color: inherit; }
+    .page { width: min(100% - 32px, 760px); margin: 0 auto; padding: 22px 0 56px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 27px 30px;
+      border-radius: 28px;
+      color: #fffdf8;
+      background: linear-gradient(135deg, #244c3c, #52775d 72%, #8b9a69);
+      box-shadow: 0 14px 35px #294d3b26;
+    }
+    .hero::after { content: "✳"; position: absolute; right: 20px; bottom: -50px; color: #ffffff16; font-size: 190px; line-height: 1; }
+    .eyebrow { margin: 0 0 8px; color: #d6e4d4; font-size: 14px; font-weight: 700; letter-spacing: .14em; }
+    h1 { position: relative; z-index: 1; margin: 0; font-size: clamp(34px, 9vw, 52px); line-height: 1.2; letter-spacing: .03em; }
+    .hero-copy { position: relative; z-index: 1; max-width: 480px; margin: 15px 0 0; color: #f0f4e9; font-size: 17px; }
+    .trip-facts { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .pill { padding: 5px 12px; border: 1px solid #ffffff55; border-radius: 999px; color: white; font-size: 14px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 35px 2px 17px; }
+    .section-heading h2 { margin: 0; font-size: 25px; line-height: 1.3; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .day { margin-top: 25px; }
+    .day-title { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+    .day-number { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border-radius: 15px; color: white; background: var(--green); font-size: 17px; font-weight: 800; }
+    .day-title h3 { margin: 0; font-size: 21px; }
+    .day-title p { margin: 0; color: var(--muted); font-size: 14px; }
+    .stop-list { display: grid; gap: 12px; }
+    .stop {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 14px;
+      padding: 18px 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 4px 14px #283b2d08;
+    }
+    .time { padding-top: 2px; color: var(--orange); font-size: 14px; font-weight: 800; line-height: 1.4; }
+    .stop h4 { margin: 0 0 5px; font-size: 19px; line-height: 1.4; }
+    .stop p { margin: 0; color: #58665e; font-size: 16px; }
+    .map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--green); font-size: 15px; font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .map-link:focus-visible, input:focus-visible + .check-text { outline: 3px solid #d9906e; outline-offset: 3px; border-radius: 4px; }
+    .note { margin: 13px 2px 0; color: var(--muted); font-size: 14px; }
+    .packing {
+      margin-top: 37px;
+      padding: 22px 20px 18px;
+      border: 1px solid #dce5d9;
+      border-radius: 24px;
+      background: #edf3e9;
+    }
+    .packing-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .packing h2 { margin: 0; font-size: 24px; }
+    .packing-header p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+    .progress { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; color: var(--green); background: white; font-size: 14px; font-weight: 800; }
+    .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 17px; }
+    .check-item { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 9px 10px; border: 1px solid #dfe7dc; border-radius: 14px; background: #fffdf8; cursor: pointer; }
+    .check-item input { width: 21px; height: 21px; flex: 0 0 auto; accent-color: var(--green); }
+    .check-text { font-size: 15px; font-weight: 600; }
+    .check-item input:checked + .check-text { color: #7a877f; text-decoration: line-through; }
+    .packing-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 13px; }
+    .saved-hint { margin: 0; color: var(--muted); font-size: 13px; }
+    .reset-button { padding: 7px 12px; border: 1px solid #cbd8ca; border-radius: 10px; color: var(--green); background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .reset-button:hover { background: white; }
+    footer { margin-top: 28px; color: var(--muted); text-align: center; font-size: 13px; }
+
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      .page { width: min(100% - 24px, 760px); padding-top: 12px; }
+      .hero { padding: 28px 21px 24px; border-radius: 23px; }
+      .hero::after { right: 5px; font-size: 150px; }
+      .section-heading { margin-top: 29px; }
+      .stop { grid-template-columns: 72px 1fr; gap: 10px; padding: 15px 13px; }
+      .stop h4 { font-size: 18px; }
+      .stop p { font-size: 15px; }
+      .checklist { grid-template-columns: 1fr; }
+      .packing { padding: 19px 15px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">TAICHUNG · TWO-DAY GETAWAY</p>
+      <h1>臺中兩天一夜</h1>
+      <p class="hero-copy">從城市裡的知識與老屋散步，到歌劇建築和海線夕陽，安排一趟舒服又有記憶點的小旅行。</p>
+      <div class="trip-facts" aria-label="行程特色">
+        <span class="pill">兩日慢遊</span>
+        <span class="pill">市區 × 海線</span>
+        <span class="pill">記得帶相機</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="itinerary-title">
+      <div class="section-heading">
+        <h2 id="itinerary-title">行程提案</h2>
+        <p>時段可依交通與步調彈性調整</p>
+      </div>
+
+      <section class="day" aria-labelledby="day-one-title">
+        <div class="day-title">
+          <span class="day-number">DAY 1</span>
+          <div><h3 id="day-one-title">城市漫遊・夜市收尾</h3><p>博物館、巷弄與在地小吃</p></div>
+        </div>
+        <div class="stop-list">
+          <article class="stop">
+            <div class="time">09:30<br>— 12:00</div>
+            <div>
+              <h4>國立自然科學博物館</h4>
+              <p>從自然、生物到宇宙，在豐富的展覽裡展開一場有趣的探索。</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=國立自然科學博物館" target="_blank" rel="noopener noreferrer">↗ Google 地圖導航</a>
+            </div>
+          </article>
+          <article class="stop">
+            <div class="time">14:00<br>— 16:30</div>
+            <div>
+              <h4>審計新村</h4>
+              <p>走進老宿舍改造的文創聚落，逛小店、看設計，也替旅程留幾張生活感照片。</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=審計新村" target="_blank" rel="noopener noreferrer">↗ Google 地圖導航</a>
+            </div>
+          </article>
+          <article class="stop">
+            <div class="time">18:00<br>— 21:00</div>
+            <div>
+              <h4>逢甲夜市</h4>
+              <p>沿著熱鬧街區邊走邊吃，用多樣的台中夜市小吃為第一天畫下句點。</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=逢甲夜市" target="_blank" rel="noopener noreferrer">↗ Google 地圖導航</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="day" aria-labelledby="day-two-title">
+        <div class="day-title">
+          <span class="day-number">DAY 2</span>
+          <div><h3 id="day-two-title">建築之美・海邊夕照</h3><p>從城市地標一路走向海岸</p></div>
+        </div>
+        <div class="stop-list">
+          <article class="stop">
+            <div class="time">10:00<br>— 12:00</div>
+            <div>
+              <h4>臺中國家歌劇院</h4>
+              <p>欣賞宛如洞穴般流動的曲牆空間，感受建築線條與光影交織的獨特魅力。</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=臺中國家歌劇院" target="_blank" rel="noopener noreferrer">↗ Google 地圖導航</a>
+            </div>
+          </article>
+          <article class="stop">
+            <div class="time">15:30<br>— 日落</div>
+            <div>
+              <h4>高美濕地</h4>
+              <p>沿著海岸感受濕地風光與開闊天際，在夕陽染紅天空時欣賞海線的寧靜。</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=高美濕地" target="_blank" rel="noopener noreferrer">↗ Google 地圖導航</a>
+            </div>
+          </article>
+        </div>
+        <p class="note">前往海線建議預留交通時間，並依當日天候與日落時間調整行程。</p>
+      </section>
+    </section>
+
+    <section class="packing" aria-labelledby="packing-title">
+      <div class="packing-header">
+        <div><h2 id="packing-title">出發前行李清單</h2><p>勾選狀態會自動儲存，下次開啟仍會保留。</p></div>
+        <span class="progress" id="progress" aria-live="polite">0 / 8</span>
+      </div>
+      <div class="checklist" id="checklist">
+        <label class="check-item"><input type="checkbox" data-item="悠遊卡或交通卡"><span class="check-text">悠遊卡或交通卡</span></label>
+        <label class="check-item"><input type="checkbox" data-item="手機與充電器"><span class="check-text">手機與充電器</span></label>
+        <label class="check-item"><input type="checkbox" data-item="行動電源"><span class="check-text">行動電源</span></label>
+        <label class="check-item"><input type="checkbox" data-item="身分證件與錢包"><span class="check-text">身分證件與錢包</span></label>
+        <label class="check-item"><input type="checkbox" data-item="換洗衣物"><span class="check-text">換洗衣物</span></label>
+        <label class="check-item"><input type="checkbox" data-item="盥洗用品"><span class="check-text">盥洗用品</span></label>
+        <label class="check-item"><input type="checkbox" data-item="雨具或防曬用品"><span class="check-text">雨具或防曬用品</span></label>
+        <label class="check-item"><input type="checkbox" data-item="水壺與環保袋"><span class="check-text">水壺與環保袋</span></label>
+      </div>
+      <div class="packing-actions">
+        <p class="saved-hint" id="saved-hint">清單會保存在這台裝置的瀏覽器中。</p>
+        <button class="reset-button" id="reset-button" type="button">全部取消</button>
+      </div>
+    </section>
+
+    <footer>祝你在臺中，收集一段剛剛好的旅行回憶。</footer>
+  </main>
+
+  <script>
+    (() => {
+      const storageKey = "taichung-two-day-packing-list-v1";
+      const checkboxes = Array.from(document.querySelectorAll("#checklist input[type='checkbox']"));
+      const progress = document.getElementById("progress");
+      const savedHint = document.getElementById("saved-hint");
+      const resetButton = document.getElementById("reset-button");
+
+      function readSavedItems() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          return Array.isArray(saved) ? saved : [];
+        } catch {
+          savedHint.textContent = "目前無法讀取已儲存的清單，仍可正常勾選。";
+          return [];
+        }
+      }
+
+      function updateProgress() {
+        const checkedCount = checkboxes.filter((checkbox) => checkbox.checked).length;
+        progress.textContent = `${checkedCount} / ${checkboxes.length}`;
+        progress.setAttribute("aria-label", `已完成 ${checkedCount} 項，共 ${checkboxes.length} 項`);
+      }
+
+      function saveItems() {
+        const checkedItems = checkboxes
+          .filter((checkbox) => checkbox.checked)
+          .map((checkbox) => checkbox.dataset.item);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(checkedItems));
+          savedHint.textContent = "已自動儲存至這台裝置。";
+        } catch {
+          savedHint.textContent = "瀏覽器未允許儲存，關閉頁面後勾選狀態可能不會保留。";
+        }
+        updateProgress();
+      }
+
+      const savedItems = readSavedItems();
+      checkboxes.forEach((checkbox) => {
+        checkbox.checked = savedItems.includes(checkbox.dataset.item);
+        checkbox.addEventListener("change", saveItems);
+      });
+      updateProgress();
+
+      resetButton.addEventListener("click", () => {
+        checkboxes.forEach((checkbox) => { checkbox.checked = false; });
+        saveItems();
+      });
+    })();
+  </script>
+</body>
+</html>
